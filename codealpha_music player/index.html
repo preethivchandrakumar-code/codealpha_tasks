@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether — Music Player</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-wrap">
+    <main class="player-shell" aria-label="Music player">
+      <!-- Left: Now Playing Stage -->
+      <section class="player-stage" aria-label="Now playing">
+        <header class="stage-header">
+          <div class="brand">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span class="brand-title">AETHER AUDIO</span>
+          </div>
+          <button
+            type="button"
+            class="autoplay-toggle is-active"
+            id="autoplayToggle"
+            role="switch"
+            aria-checked="true"
+            title="Automatically play next track when current song ends"
+          >
+            <span class="switch-track" aria-hidden="true">
+              <span class="switch-thumb"></span>
+            </span>
+            <span class="switch-label">Autoplay</span>
+          </button>
+        </header>
+
+        <div class="artwork-wrap" id="artworkWrap">
+          <div class="artwork-glow" id="artworkGlow" aria-hidden="true"></div>
+          <img
+            id="coverImg"
+            class="artwork-img"
+            src="assets/covers/midnight-echoes.svg"
+            alt="Album artwork"
+          />
+        </div>
+
+        <div class="track-meta">
+          <span class="track-tag" id="trackTag">Ambient Synth</span>
+          <h1 class="track-title" id="trackTitle">Midnight Echoes</h1>
+          <p class="track-artist" id="trackArtist">Kaelen Vance</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-block">
+          <input
+            type="range"
+            id="progressRange"
+            class="range-slider progress-slider"
+            min="0"
+            max="1000"
+            value="0"
+            aria-label="Seek audio position"
+          />
+          <div class="time-row">
+            <span id="currentTime">0:00</span>
+            <span id="durationTime">0:16</span>
+          </div>
+        </div>
+
+        <!-- Transport Controls -->
+        <div class="transport-controls" role="group" aria-label="Playback controls">
+          <button
+            type="button"
+            class="ctrl-btn ctrl-sub"
+            id="shuffleBtn"
+            aria-pressed="false"
+            aria-label="Toggle shuffle"
+            title="Shuffle"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="ctrl-btn ctrl-nav"
+            id="prevBtn"
+            aria-label="Previous track"
+            title="Previous"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 20L9 12l10-8v16zM5 19V5" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="ctrl-btn ctrl-play"
+            id="playPauseBtn"
+            aria-label="Play"
+            title="Play / Pause (Space)"
+          >
+            <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="7 4 20 12 7 20 7 4" fill="currentColor" stroke="none" />
+            </svg>
+            <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true" hidden>
+              <rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none" />
+              <rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="ctrl-btn ctrl-nav"
+            id="nextBtn"
+            aria-label="Next track"
+            title="Next"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 4l10 8-10 8V4zM19 5v14" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="ctrl-btn ctrl-sub"
+            id="repeatBtn"
+            aria-pressed="false"
+            aria-label="Toggle repeat current track"
+            title="Repeat track"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17 1l4 4-4 4" />
+              <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+              <path d="M7 23l-4-4 4-4" />
+              <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Volume Control -->
+        <div class="volume-row">
+          <button
+            type="button"
+            class="mute-btn"
+            id="muteBtn"
+            aria-label="Mute audio"
+            title="Mute / Unmute (M)"
+          >
+            <svg id="volumeIconHigh" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="volumeIconMuted" viewBox="0 0 24 24" aria-hidden="true" hidden>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+          <input
+            type="range"
+            id="volumeRange"
+            class="range-slider volume-slider"
+            min="0"
+            max="100"
+            value="80"
+            aria-label="Volume"
+          />
+          <span class="volume-value" id="volumeValue">80%</span>
+        </div>
+      </section>
+
+      <!-- Right: Playlist Panel -->
+      <aside class="playlist-panel" aria-label="Playlist">
+        <div class="playlist-header">
+          <div>
+            <h2 class="playlist-heading">Up Next</h2>
+            <span class="playlist-count" id="playlistCount">4 tracks</span>
+          </div>
+          <label class="add-file-btn" title="Add local audio files to playlist">
+            <input type="file" id="fileInput" accept="audio/*" multiple hidden />
+            <span>+ Add Audio</span>
+          </label>
+        </div>
+
+        <ul class="playlist-list" id="playlistList">
+          <!-- Populated by script.js -->
+        </ul>
+
+        <footer class="playlist-footer">
+          <span>Shortcuts: <kbd>Space</kbd> Play/Pause &middot; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> Seek &middot; <kbd>M</kbd> Mute</span>
+        </footer>
+      </aside>
+    </main>
+  </div>
+
+  <audio id="audioElement" preload="metadata"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
