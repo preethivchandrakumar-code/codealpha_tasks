@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calc Studio — Calculator</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-wrap">
+    <section class="calculator" aria-label="Calculator">
+      <header class="calc-topbar">
+        <div class="calc-brand">
+          <img src="assets/logo.svg" alt="" class="brand-logo" width="20" height="20" />
+          <span class="brand-name">CALC STUDIO</span>
+        </div>
+        <div class="topbar-actions">
+          <button
+            type="button"
+            class="mini-btn"
+            id="historyToggleBtn"
+            aria-expanded="false"
+            aria-controls="historyPanel"
+            title="Toggle calculation history"
+          >
+            <img src="assets/icons/history.svg" alt="" class="mini-btn-icon" width="14" height="14" />
+            <span>History</span>
+          </button>
+          <button
+            type="button"
+            class="mini-btn"
+            id="themeToggleBtn"
+            aria-label="Switch to light theme"
+            title="Toggle dark/light theme"
+          >
+            <img id="themeToggleIcon" src="assets/icons/theme-light.svg" alt="" class="mini-btn-icon" width="14" height="14" />
+            <span id="themeToggleLabel">Light</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Display Screen -->
+      <div class="display-screen" role="region" aria-label="Calculator display">
+        <div class="expression-row">
+          <span id="expressionDisplay" class="expression-text" aria-live="off">0</span>
+        </div>
+        <div class="result-row">
+          <span id="livePreviewBadge" class="preview-badge" hidden>LIVE</span>
+          <output id="resultDisplay" class="result-text" aria-live="polite">0</output>
+        </div>
+      </div>
+
+      <!-- Collapsible Recent History -->
+      <div class="history-panel" id="historyPanel" hidden>
+        <div class="history-header">
+          <span>Recent Calculations</span>
+          <button type="button" class="clear-history-btn" id="clearHistoryBtn">Clear</button>
+        </div>
+        <ul class="history-list" id="historyList"></ul>
+      </div>
+
+      <!-- Keypad -->
+      <div class="keypad" id="keypad" role="group" aria-label="Calculator keypad">
+        <button type="button" class="key key-util" data-action="clear" data-key="Escape" aria-label="All Clear">
+          AC
+        </button>
+        <button type="button" class="key key-util" data-action="sign" aria-label="Toggle positive or negative sign">
+          &plusmn;
+        </button>
+        <button type="button" class="key key-util" data-action="percent" data-key="%" aria-label="Percent">
+          %
+        </button>
+        <button type="button" class="key key-op" data-operator="/" data-symbol="&divide;" data-key="/" aria-label="Divide">
+          &divide;
+        </button>
+
+        <button type="button" class="key key-num" data-digit="7" data-key="7">7</button>
+        <button type="button" class="key key-num" data-digit="8" data-key="8">8</button>
+        <button type="button" class="key key-num" data-digit="9" data-key="9">9</button>
+        <button type="button" class="key key-op" data-operator="*" data-symbol="&times;" data-key="*" aria-label="Multiply">
+          &times;
+        </button>
+
+        <button type="button" class="key key-num" data-digit="4" data-key="4">4</button>
+        <button type="button" class="key key-num" data-digit="5" data-key="5">5</button>
+        <button type="button" class="key key-num" data-digit="6" data-key="6">6</button>
+        <button type="button" class="key key-op" data-operator="-" data-symbol="&minus;" data-key="-" aria-label="Subtract">
+          &minus;
+        </button>
+
+        <button type="button" class="key key-num" data-digit="1" data-key="1">1</button>
+        <button type="button" class="key key-num" data-digit="2" data-key="2">2</button>
+        <button type="button" class="key key-num" data-digit="3" data-key="3">3</button>
+        <button type="button" class="key key-op" data-operator="+" data-symbol="+" data-key="+" aria-label="Add">
+          +
+        </button>
+
+        <button type="button" class="key key-num" data-digit="0" data-key="0">0</button>
+        <button type="button" class="key key-num" data-action="decimal" data-key="." aria-label="Decimal point">
+          .
+        </button>
+        <button type="button" class="key key-util" data-action="backspace" data-key="Backspace" aria-label="Backspace">
+          <img src="assets/icons/backspace.svg" alt="" class="key-icon" width="20" height="20" />
+        </button>
+        <button type="button" class="key key-eq" data-action="equals" data-key="Enter" aria-label="Equals">
+          =
+        </button>
+      </div>
+
+      <footer class="calc-footer">
+        <span>Keyboard: <kbd>0–9</kbd> <kbd>+ − * /</kbd> <kbd>Enter</kbd> <kbd>Backspace</kbd> <kbd>Esc</kbd></span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
